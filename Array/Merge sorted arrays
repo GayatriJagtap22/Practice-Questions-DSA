@@ -1,4 +1,5 @@
 //  Google , Goldsman sachs, Zoho, Juniper, Amdocs, Brocade, Networks, Linkedin, Microsoft, Adobe, Synopsys, Quikr  //
+//Leetcode C++
 
 
 class Solution {
@@ -23,4 +24,3 @@ public:
         }
     }
 };
-
