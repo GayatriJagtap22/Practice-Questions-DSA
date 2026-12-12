@@ -1,3 +1,56 @@
 // To select the single number from the sorted array with pair of two same numbers , & one is single number...
 // It can be solved by linear search & Binary search with Olog(n) Time complexity  & O(1) Space complexity 
 
+
+
+class Solution {
+public:
+    int singleNumber(vector<int>& A) {
+        int n = A.size();
+        sort(A.begin(), A.end());                   // For unsorted Array
+
+        if (n == 1) return A[0];                    // If single element in array
+
+        int st = 0, end = n - 1;                    // If more than 1 element in array
+
+        while (st <= end) {
+            int mid = st + (end - st) / 2;
+
+            // First element
+            if (mid == 0 && A[0] != A[1])                                  // When mid is first element
+                return A[mid];
+
+            if (mid == n - 1 && A[n-1] != A[n-2])                          // When mid is last element
+                return A[mid];
+
+            // Single element
+            if (A[mid] != A[mid-1] && A[mid] != A[mid+1])                    // When mid is single element
+                return A[mid];
+
+            if (mid % 2 == 0) {
+                if (A[mid] == A[mid+1]) {
+                    st = mid + 2;
+                } else {
+                    end = mid - 2;
+                }
+            } 
+            else {
+                if (A[mid] == A[mid-1]) {
+                    st = mid + 1;
+                } else {
+                    end = mid - 1;
+                }
+            }
+        }
+
+        return -1;
+    }
+};
+
+
+
+
+
+
+
+
