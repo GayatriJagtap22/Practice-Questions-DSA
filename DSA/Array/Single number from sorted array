@@ -1,3 +1,5 @@
+# TCS, Google, Meta, Apple, Microsoft, Amazon, Adobe, Qualcomm, Uber, Airbnb, Zoho 
+
 // To select the single number from the sorted array with pair of two same numbers , & one is single number...
 // It can be solved by linear search & Binary search with Olog(n) Time complexity  & O(1) Space complexity 
 
