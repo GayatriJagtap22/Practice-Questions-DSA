@@ -1,15 +1,33 @@
 # Salesforce, Media.Net, Walmart, Swiggy, Amazon, DE Shaw, Directi, Flipkart, Goldsman Sachs, Intuit, MakeMyTrip, Microsoft, Ola, Oracle, Paytm, Pubmatic, Aubrik, Google..
 
-// Compute X^n  3^5 ( Binary Exponentiation)            Calculate the binary exponentiation with more optimum time complexity
-Where n is calculated by log 2 n + 1    log 2 5 =3  (3steps)     -->  insted of multiplying 3 5 times it recurse 5's binary from (101) ---> multiples 3^1 * 3^4
-// Insted of multiplying 3 , 5 times  it calculates square wise : 3^1 * 3^1,  3^2 * 3^2, 3^4 * 3^4....            reduce the multiplication log n times
+// Best time to buy & sell stocks ;  It must have different day for buy & sell with max profit  ;   First buy & then sell      ; If no profit then return 0;
+// [7,1,5,3,6,4] Max possible profit is 5   (buy at 1 & sell at 6)  ---> O(n)
 
-//    1. binary = 101 , ans = 1, X = 3^1
-         So (X = x * x) = 9
-      2. x = x^2
-      3. ans = ans * x ,   3 * 81 = 243    ( completes in 3 steps )
+// LOGIC : Imagine everyday as selling day, Consider you buy stocks & compare it with other days thinking that which was the day i must bought the stocks so i will get max profit (calculate max profit & compare it with others)
+// suppose aaj stock price 7 hai aur mujhe aaj sell krna hai toh konse din mujhe wo buy (previous minimum) krna chahiye tha ki mujhe max profit hota
 
-// while(BF > 0)  {
-if(BF % 2 == 1)
+// for [7,1,5,3,6,4] ,  max profit(MP) = 0  , best buy = arr[0] = 7 for first day ;    arr[0] can't become sell day  -->  for(i=1; i<n; i++) { }   
+bestbuy(min(bestbuy, price[i])  // compares existing bestbuy & next value    ;; bestbuy = 1
+
+/* for(i=1; i<n; i++) {
+if(price[i] > bestbuy){
+MP = max(MP, price[i]-bestbuy)           // update MP      */
 
 
+
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+
+     int maxProfit = 0 , bestBuy = prices[0];     // price of first day
+
+      for(int i = 1; i < prices.size(); i++) {
+
+      if(prices[i] > bestBuy) {
+        maxProfit = max(maxProfit, prices[i] - bestBuy);       // update maxProfit
+      }
+       bestBuy = min(bestBuy, prices[i]);
+      }
+      return maxProfit;
+    }
+};
