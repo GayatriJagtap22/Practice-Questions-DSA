@@ -3,3 +3,13 @@
 // Compute X^n  3^5 ( Binary Exponentiation)            Calculate the binary exponentiation with more optimum time complexity
 Where n is calculated by log 2 n + 1    log 2 5 =3  (3steps)     -->  insted of multiplying 3 5 times it recurse 5's binary from (101) ---> multiples 3^1 * 3^4
 // Insted of multiplying 3 , 5 times  it calculates square wise : 3^1 * 3^1,  3^2 * 3^2, 3^4 * 3^4....            reduce the multiplication log n times
+
+//    1. binary = 101 , ans = 1, X = 3^1
+         So (X = x * x) = 9
+      2. x = x^2
+      3. ans = ans * x ,   3 * 81 = 243    ( completes in 3 steps )
+
+// while(BF > 0)  {
+if(BF % 2 == 1)
+
+
