@@ -1,3 +1,39 @@
 # Amazon, Microsoft
 
-//
+// Finding majority of elements , in which same element exists in array more than n / 2 times    ( for 8 --> 4 times, for 9 --> more than 4 times)
+
+// 1. BROUTE FORCE ALGO : O(n2)   finding frequency of an element comparing with n/2
+for(int val: nums) {
+freq = 0;
+for(int element: nums) {
+   if(el == val) {
+     freq++;    }}
+if(freq > n/2) {
+return MajorityElement;  }
+
+
+// BROUTE FORCE  
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+      int n = nums.size();
+
+        for(int val: nums) {
+        int freq = 0;
+
+        for(int ele: nums) {
+          if(ele == val) {
+            freq++;   
+     }
+        }
+           if(freq > n/2) {
+         return val;  
+    }
+     }
+     return -1;
+    }
+};
+
+
+
+
