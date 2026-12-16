@@ -12,7 +12,8 @@ if(freq > n/2) {
 return MajorityElement;  }
 
 
-// BROUTE FORCE  
+//-------  Approach1: BROUTE FORCE   -----------
+
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
@@ -33,6 +34,51 @@ public:
      return -1;
     }
 };
+
+
+// Approach 2: ------------     SORTING (optimized)  (nlogn)   ---------
+// It measures frequency of each single element & if another no. appears it resets freq = 0.
+
+// * freq = 0; ans = nums[0];
+for(int i=0; i<n;i++) {
+if(nums[i]) == nums[i-1] {
+   freq++;
+}else{
+freq == 1; ans == nums[i];
+}
+if(freq > n/2) {
+return ans;  }               *//
+
+-------------------------------
+
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+      int n = nums.size();
+      sort(nums.begin(), nums.end());      // sort
+        int freq = 1;
+        int ans = nums[0];
+
+        for(int i = 1; i < n; i++) {
+            if(nums[i] == nums[i-1]) {
+                freq++;
+            }
+            else {
+                freq = 1;
+                ans = nums[i];
+            }
+
+            if(freq > n/2) {
+                return ans;
+            } }
+        return ans;
+    } };
+
+
+//   Approach 3 : MORE's VOTING ALGO :
+
+
+
 
 
 
