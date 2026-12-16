@@ -1,1 +1,8 @@
 # MakeMyTrip, Amazon, Microsoft
+
+// Sorting array having different frequency of no. 1, 2 & 3 in array...
+
+// Approach 1: Sorting 
+sort(nums.begin() , nums.end())
+
+// Approach 2:   Finding count of zeroes, ones & twos using loop
