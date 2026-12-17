@@ -29,7 +29,7 @@ public:
                 count2++;
             }  }
 
-        // Replace array elements
+        // Replace array elements (To Overwrite [0,0,0,0,1,1,1,2,2,2] )
         int idx = 0;
 
         for(int i = 0; i < count0; i++) {
@@ -44,6 +44,9 @@ public:
     }
 };
 
+
+// Approach 3 : DNF(Dutch National Flag) ALGO.
+// It uses 3 pointers low,mid,high  --> (To store 0's from 0 to Low-1), (1's from Low to mid-1), (Unsorted elements from Mid to High) (2's from Mid to high-1)
       
 
 
