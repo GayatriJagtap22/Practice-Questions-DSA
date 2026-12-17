@@ -1,6 +1,0 @@
-#Morgan Stanley , Times Internet, Snapdeal, Samsung, Microsoft, Amazon, Adobe
-
-// It finds 3 elements from array which give sum of 0,  making triplets which a+b+c = 0;
-// i != j != k  ,  for(i=0; i<n; i++)        for(j=i+1 to n)     for(k=j+1  to n)
-
-
