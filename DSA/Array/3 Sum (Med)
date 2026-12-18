@@ -35,6 +35,8 @@ public:
 
 
 // Approach 2: Using 2 loops,  if we get a & b from loop then don't need to use loop for c
+// For nums = [-1,0,1,2,-1,-4] ,  tar = -(-1) = 1;  , second = 0, third = 1 - 0 = 1;  & check if the third value exists in the set, & then add curr second value..
+if third no. match with set value then we got triplet[-1,0,2]
 
 class Solution {
 public:
@@ -64,16 +66,56 @@ public:
                 }
 
                 s.insert(nums[j]);
-            }
-        }
+            } }
 
         for(auto trip : uniqueTriplets) {
             ans.push_back(trip);
         }
+        return ans;
+    }  };
 
+// APPROACH 3 : 2 Pointer approach             [-1,0,1,2,-1,-4]
+// it starts from i=-1, j starts from i+1, k=-4    & if sum a+b+c non zero if -ve then j++, if +ve k--;
+
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+
+        int n = nums.size();
+        vector<vector<int>> ans;
+
+        sort(nums.begin(), nums.end());  // sort array
+
+        for(int i = 0; i < n; i++) {
+
+            if(i > 0 && nums[i] == nums[i-1])
+                continue;                                     // avoid duplicates
+
+            int j = i + 1;
+            int k = n - 1;
+
+            while(j < k) {
+
+                int sum = nums[i] + nums[j] + nums[k];
+
+                if(sum < 0) {
+                    j++;
+                }
+                else if(sum > 0) {
+                    k--;
+                }
+                else {
+                    ans.push_back({nums[i], nums[j], nums[k]});
+
+                    j++;
+                    k--;
+
+                    while(j < k && nums[j] == nums[j-1]) {
+                        j++;
+                    }
+                }
+            }
+        }
         return ans;
     }
 };
-
-
-
