@@ -1,3 +1,24 @@
 # Flipkart, Dunzo
 
-// 
+// It uses two pointer approach,  from both ends to find the container having most water..     O(n)
+
+
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int maxWater = 0;
+        int n = height.size();
+        int lp = 0, rp = n - 1;
+
+     while(lp < rp) {
+         int w = rp - lp;                                     //width of container
+        int ht = min(height[lp], height[rp]);                 //height of water
+        int CurrWater = ht * w;
+        maxWater = max(maxWater, CurrWater);
+
+        height[lp] < height[rp] ? lp++:   rp--;                 // when height of lp is less then lp++, else rp--
+     }
+    return maxWater;
+}
+
+};
