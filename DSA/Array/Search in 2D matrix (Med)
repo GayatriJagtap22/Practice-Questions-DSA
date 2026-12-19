@@ -1,0 +1,7 @@
+# Visa, Goldman Sachs, Amazon, Uber, Apple, Cisco, Meta
+
+// To find element in 2D matrix using binary search 
+// Binary search --> log n  time complexity                                     O(log(m*n))
+// Find correct row in which that element can exists comparing with the first & last element of row
+// Binary row search for all rows  st=0, end = m-1 ;     find mid = st+end / 2    , check mid row if target exists
+
