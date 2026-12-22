@@ -1,8 +1,8 @@
 # TCS, Google, Meta, Apple, Microsoft, Amazon, Adobe, Qualcomm, Uber, Airbnb, Zoho 
 
-// To select the single number from the sorted array with pair of two same numbers , & one is single number...
+// To select the single number from the sorted array with pair of two same numbers , & one is single number...    [1,1,6,6,8,9,9]
 // It can be solved by linear search & Binary search with Olog(n) Time complexity  & O(1) Space complexity 
-
+// Binary search used
 
 
 class Solution {
@@ -20,24 +20,24 @@ public:
 
             // First element
             if (mid == 0 && A[0] != A[1])                                  // When mid is first element
-                return A[mid];
+                return A[mid];  // A[0] 
 
             if (mid == n - 1 && A[n-1] != A[n-2])                          // When mid is last element
-                return A[mid];
+                return A[mid];  // A[n-1]
 
             // Single element
             if (A[mid] != A[mid-1] && A[mid] != A[mid+1])                    // When mid is single element
-                return A[mid];
+                return A[mid];   // A[mid]
 
-            if (mid % 2 == 0) {
-                if (A[mid] == A[mid+1]) {
-                    st = mid + 2;
+            if (mid % 2 == 0) {                       // if mid has even no. of elements in both sides 
+                if (A[mid] == A[mid+1]) {             // & element is not equal with next element
+                    st = mid + 2;                      // skip that no.
                 } else {
-                    end = mid - 2;
+                    end = mid - 2;                   
                 }
             } 
             else {
-                if (A[mid] == A[mid-1]) {
+                if (A[mid] == A[mid-1]) {               
                     st = mid + 1;
                 } else {
                     end = mid - 1;
