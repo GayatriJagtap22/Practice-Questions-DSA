@@ -1,1 +1,4 @@
+## Adobe, Uber, Goldman Sachs
 
+// Permutation --> possible arrangements in an array, & need to return lexicographically next element
+// Ex. [1,2,3] --> 1,3,2   2,1,3    2,3,1   3,1,2    3,2,1    (we have to return 1,3,2 in array form) 
