@@ -1,2 +1,65 @@
 ## Microsoft, Amazon
 
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+        int n = matrix.size();
+        int m = matrix[0].size();
+bool r0Zero = false; // first row flag
+        bool c0Zero = false; // first column flag
+
+        // First pass: use first row and column as markers
+        for (int row = 0; row < n; row++) {
+            for (int col = 0; col < m; col++) {
+                if (matrix[row][col] == 0) {
+                    matrix[0][col] = 0; // mark column
+                    matrix[row][0] = 0; // mark row
+                    if (row == 0) r0Zero = true; // first row needs zero
+                    if (col == 0) c0Zero = true; // first column needs zero
+                }
+            }
+        }
+
+        // Second pass: update inner matrix based on markers
+        for (int row = 1; row < n; row++) {
+            for (int col = 1; col < m; col++) {
+                if (matrix[0][col] == 0 || matrix[row][0] == 0) {
+                    matrix[row][col] = 0;
+                }
+            }
+        }
+
+        // Update first row if needed
+        if (r0Zero) {
+            for (int col = 0; col < m; col++) matrix[0][col] = 0;
+        }
+
+        // Update first column if needed
+        if (c0Zero) {
+            for (int row = 0; row < n; row++) matrix[row][0] = 0;
+        }
+    }
+};
+int main() {
+    vector<vector<int>> matrix = {
+        {1, 1, 1},
+        {1, 0, 1},
+        {1, 1, 1}
+    };
+
+    Solution obj;
+    obj.setZeroes(matrix);
+
+    // Print result
+    for (auto row : matrix) {
+        for (auto val : row) {
+            cout << val << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
