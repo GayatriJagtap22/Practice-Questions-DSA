@@ -1,0 +1,46 @@
+##   Flipkart, Apple, societe general  ##
+
+
+class Solution {
+public:
+    vector<int> spiralOrder(vector<vector<int>>& mat) {
+        int m = mat.size(), n = mat[0].size();
+
+        int sRow = 0, endRow = m - 1;
+        int sCol = 0, endCol = n - 1;
+
+        vector<int> ans;
+
+        while(sRow <= endRow && sCol <= endCol) {
+
+            // Top row
+            for(int j = sCol; j <= endCol; j++) {
+                ans.push_back(mat[sRow][j]);
+            }
+
+            // Right column
+            for(int i = sRow + 1; i <= endRow; i++) {
+                ans.push_back(mat[i][endCol]);
+            }
+
+            // Bottom row
+            for(int j = endCol - 1; j >= sCol; j--) {
+                if(sRow == endRow) break;
+                ans.push_back(mat[endRow][j]);
+            }
+
+            // Left column
+            for(int i = endRow - 1; i > sRow; i--) {
+                if(sCol == endCol) break;
+                ans.push_back(mat[i][sCol]);
+            }
+
+            sRow++;
+            endRow--;
+            sCol++;
+            endCol--;
+        }
+
+        return ans;
+    }
+};
