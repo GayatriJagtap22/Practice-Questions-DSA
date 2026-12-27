@@ -1,13 +1,13 @@
 ##   Flipkart, Apple, societe general  ##
 
+// Prints all eleme nts in matrix in single array in spiral way,   --> Top, Right, Bottom, Left
 
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& mat) {
-        int m = mat.size(), n = mat[0].size();
+        int m = mat.size(), n = mat[0].size();                          // matrix[m][n]
 
-        int sRow = 0, endRow = m - 1;
-        int sCol = 0, endCol = n - 1;
+        int sRow = 0, endRow = m - 1, sCol = 0, endCol = n - 1;
 
         vector<int> ans;
 
@@ -35,7 +35,7 @@ public:
                 ans.push_back(mat[i][sCol]);
             }
 
-            sRow++;
+            sRow++;                      // Moves to next row & col to get remaining elements in matrix
             endRow--;
             sCol++;
             endCol--;
