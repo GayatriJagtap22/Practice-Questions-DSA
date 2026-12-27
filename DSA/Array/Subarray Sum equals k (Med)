@@ -1,0 +1,34 @@
+##   SNAPDEAL , MICROSOFT   ###
+
+// To find subarray sum of 
+//             BRUTE FORCE       O(n2)   
+// 1. Find all subarrays,   i = 0  & j = 0  take 2 pointers ,  inc j to get subarrays , calculate sum of all elements in subarray & compare with target..
+
+class Solution {
+public:
+    int subarraySum(vector<int>& nums, int k) {
+     int n = nums.size();
+     int count = 0;
+
+      for(int i = 0; i < n; i++)  {                   // Starting of subarray
+       int sum = 0;
+        for(int j = i; j < n; j++) {                  // ending of subarray
+          sum += nums[j];
+
+        if(sum == k)  count++;                           // count of subarray increase 
+        }
+        }
+        return count;
+    }
+};
+
+
+
+//   OPTIMAL APPROACH
+
+// Prefix sum used to calculate sum of subarray which starts from i+1 & ends to the j ,    using   subArraySum(i, j) = prefixSum[j] - prefixSum[i - 1]
+// Use loop for j to find sum of all elements in array as [9,4,20,3,10(j) is here,5]  --> [9,13,33,36,46,51]
+// Now  j is right boundary,     PreSum[i - 1] = preSum[j] - k,   so 46 - 33 == 13,      13 is left boundary      &  13 it exists at A[1] so [i - 1] = 1, i = 2;
+
+
+
