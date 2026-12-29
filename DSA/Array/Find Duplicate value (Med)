@@ -1,0 +1,54 @@
+##    yahoo ,  Adobe, Goldmans Sachs,  Apple, IBM,  ##
+
+// In array there are numbers between range of n not necessary that all elements present , if n = 5   [3,1,3,4,2]
+// Broute force : using unordered_set , store values in set & check before adding new elements in set that the value exists in set or not
+
+class Solution {
+public:
+    int findDuplicate(vector<int>& nums) {
+    unordered_set<int>s;                                    // Used to find duplicate by creating set , For optimal extra space should be reduced   
+
+        for(int val:nums){
+            if(s.find(val) != s.end()) {                      // If we find the element in set s , return it beacuse it is duplicate  value
+            return val;
+            }
+        s.insert(val);                              //   else insert that value in set
+        }
+        return -1;
+    }
+};
+
+
+// OPTIMAL 
+// Let's solve this by method of Linked list & suppose it is an linked list  |3|1|3|4|2|  with index 0,1,2,3,4     when we start with idx=0 --> 3, indx 3 --> 4, idx 4--> 2, idx2 -->3 & herecycle is created in LInkedlist
+// Slow fast pointer used to handle the cycle in linked list & it finds the point , from where cycle created & its always an duplicate no.
+
+// idx = node,   element = next Node     ,     
+// 1) slow = +1, fast = +2  & check until slow == fast;              2) reset slow with Arr[0] & now slow = +1 , fast = +1    (& we get duplicate value)
+
+
+class Solution {
+public:
+    int findDuplicate(vector<int>& nums) {
+    
+int slow = arr[0],  fast = arr[0]; 
+
+do{
+    slow = arr[slow];                       // slow = arr[0] pointing to which idx value
+    fast = arr[arr[fast]];
+}while(slow != fast);
+
+    slow = arr[0];                                     //  reset when slow = fast , & then slow = +1, fast = +1 
+
+while(slow != fast) {
+    slow = arr[slow];                            // +1
+    fast = arr[fast];                            // +1
+}
+
+return slow;                           // slow or fast both are equal
+}
+};
+
+
+
+
