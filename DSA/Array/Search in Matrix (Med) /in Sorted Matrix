@@ -1,3 +1,28 @@
 #####   AMAZON , MICROSOFT, META , APPLE, ORACLE, TCS    ####
 
-// 
+//   [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]]                         // 5 is target to find
+// In n x n matrix ,  from left --> right  (ascending)   & from top --> bottom (ascending)
+
+// It always checks if the value exists in left side or below , & if greater then moves to below & discard row , else target is less then move to left & discard col
+
+class Solution {
+public:
+    bool searchMatrix(vector<vector<int>>& mat, int target) {
+    
+       int m = mat.size(), n = mat[0].size();              // matix of m x n 
+        int row = 0, col = n - 1;                          
+        
+while(col >= 0 && row < m ) {
+        if(target == mat[row][col])   {                 // Assume any one from both between corners 15 or 18 (mid value)
+          return true;
+
+        }else if(target < mat[row][col]) {                       // if it exists in left side then discard that col
+            col--;                                       // discard col
+        }else   {
+            row++;                                      // discard row
+        }
+    }
+        return false;
+       }   
+};    
+    
