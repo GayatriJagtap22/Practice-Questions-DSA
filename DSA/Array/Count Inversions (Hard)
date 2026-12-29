@@ -1,0 +1,5 @@
+#####      SALESFORCE,  GOOGLE,  AMAZON     #######
+
+// arr[] = {6,3,5,2,7}
+// we have to find inversion pairs from the array in which,   i < j ,   &  arr[i] > arr[j];
+
