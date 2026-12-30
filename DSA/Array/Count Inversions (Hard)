@@ -1,6 +1,6 @@
 #####      SALESFORCE,  GOOGLE,  AMAZON     #######
 
-// arr[] = {6,3,5,2,7}
+// arr[] = {6,3,5,2,7}                                           TC: O(n log n),   SC: O(n)
 // we have to find inversion pairs from the array in which,   i < j ,   &  arr[i] > arr[j];
 
 // we perform merge sort on that array & calculate mid value to divide that in two arrays, after all function calls we get two sorted arrays 
