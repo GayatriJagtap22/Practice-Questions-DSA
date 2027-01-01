@@ -24,4 +24,7 @@ Q.  ---------------     SLIDING WINDOW MAX VALUE    -------------------------
 
 <img width="627" height="407" alt="image" src="https://github.com/user-attachments/assets/406dde5d-eea2-41b9-bcc2-ecf2472425c9" />
 
+for this question , k is given & we need to create window of k size & traverse it in forward direction..
+for each frame of k size , we have to return max value in frame and add it to new ans array  which gives ---> [3,3,5,5,6,7]
+
 
