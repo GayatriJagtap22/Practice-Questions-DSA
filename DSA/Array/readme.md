@@ -18,5 +18,8 @@ if rightmax < leftmax --> calculate the watertrap according to rightmax :  (for 
 
 
 
+Q.  ---------------     SLIDING WINDOW MAX VALUE    -------------------------
+
+<img width="627" height="407" alt="image" src="https://github.com/user-attachments/assets/406dde5d-eea2-41b9-bcc2-ecf2472425c9" />
 
 
