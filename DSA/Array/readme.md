@@ -1,5 +1,6 @@
 Q. -----------       TRAPPING RAINWATER        ------------
 
+
 To solve this question we used two pointer approach : first starts from left & second starts with n - 1                        // answer should be 9
 <img width="361" height="382" alt="image" src="https://github.com/user-attachments/assets/65f35357-1588-4790-b825-804c8c293bbd" />
 
@@ -19,6 +20,7 @@ if rightmax < leftmax --> calculate the watertrap according to rightmax :  (for 
 
 
 Q.  ---------------     SLIDING WINDOW MAX VALUE    -------------------------
+
 
 <img width="627" height="407" alt="image" src="https://github.com/user-attachments/assets/406dde5d-eea2-41b9-bcc2-ecf2472425c9" />
 
