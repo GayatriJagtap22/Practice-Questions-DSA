@@ -1,0 +1,27 @@
+#### ------  SAMSUNG   ----  ###
+
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int n = height.size();                            // height 
+
+        int leftmax = 0, rightmax = 0;                      // two pointer approach continu till left < right
+        int left = 0, right = n - 1;                         // l starts from arr[0], r starts from arr[n - 1] backward 
+        int ans = 0;
+
+        while(left < right) {
+            leftmax  = max(leftmax, height[left]);               //find leftmax value to fix it as left boundry
+            rightmax = max(rightmax, height[right]);             //find rightmax value to fix it as right boundry
+
+        if(leftmax < rightmax) {                                   // calculate water trap according to leftmax
+            ans += leftmax - height[left];                        // it gives water trap for specific part 
+            left++;
+        }else {                                                   // calculate water trap according to rightmax
+            ans += rightmax - height[right];
+            right--;
+        }
+        }
+         return ans;
+        } 
+    
+    };
